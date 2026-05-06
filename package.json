@@ -1,0 +1,46 @@
+{
+  "name": "caunter-comms",
+  "private": true,
+  "version": "0.2.0",
+  "description": "FACEIT demo voice extractor",
+  "author": "Jabroni",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "concurrently \"vite\" \"wait-on tcp:5173 && electron .\"",
+    "build": "vite build",
+    "dist": "npm run build && electron-builder"
+  },
+  "build": {
+    "appId": "com.caunter.comms",
+    "productName": "CaunterComms",
+    "files": [
+      "build/**/*",
+      "electron/**/*",
+      "tools/**/*",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "tools/**/*"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "@vitejs/plugin-react": "latest",
+    "vite": "latest",
+    "react": "latest",
+    "react-dom": "latest"
+  },
+  "devDependencies": {
+    "concurrently": "latest",
+    "electron": "latest",
+    "electron-builder": "latest",
+    "wait-on": "latest"
+  }
+}

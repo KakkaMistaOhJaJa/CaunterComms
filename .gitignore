@@ -1,0 +1,8 @@
+﻿node_modules/
+dist/
+build/
+
+*.exe
+*.dll
+
+tools/win32-x64/whisper/models/*.bin

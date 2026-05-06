@@ -1,0 +1,233 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+    background: #020617;
+}
+
+button {
+    border: 0;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+.page {
+    min-height: 100vh;
+    color: white;
+    background:
+            radial-gradient(circle at top left, rgba(37, 99, 235, 0.38), transparent 34%),
+            radial-gradient(circle at top right, rgba(168, 85, 247, 0.22), transparent 30%),
+            linear-gradient(180deg, #020617, #0f172a);
+    padding: 34px;
+}
+
+.shell {
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+.hero {
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.badge {
+    display: inline-flex;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    color: #bfdbfe;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+}
+
+h1 {
+    font-size: 76px;
+    margin: 14px 0 0;
+    letter-spacing: -0.07em;
+    line-height: 0.9;
+}
+
+.hero p {
+    color: #94a3b8;
+    font-size: 20px;
+    margin: 14px 0 0;
+}
+
+.statusCard {
+    min-width: 280px;
+    padding: 18px 20px;
+    border-radius: 24px;
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.28);
+    color: #dbeafe;
+    font-weight: 800;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.9);
+}
+
+.pulse {
+    animation: pulse 0.9s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.55);
+        opacity: 0.55;
+    }
+}
+
+.dropzone {
+    border: 2px dashed rgba(96, 165, 250, 0.65);
+    background: rgba(15, 23, 42, 0.72);
+    border-radius: 34px;
+    padding: 44px;
+    text-align: center;
+    box-shadow: inset 0 0 60px rgba(37, 99, 235, 0.08);
+}
+
+.dropIcon {
+    font-size: 60px;
+}
+
+.dropzone h2 {
+    font-size: 34px;
+    margin: 12px 0 8px;
+}
+
+.dropzone p {
+    color: #94a3b8;
+    margin: 0 0 28px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.actions button {
+    padding: 15px 20px;
+    border-radius: 999px;
+    color: white;
+    background: linear-gradient(135deg, #2563eb, #7c3aed);
+    font-weight: 900;
+    font-size: 15px;
+    box-shadow: 0 16px 40px rgba(37, 99, 235, 0.25);
+}
+
+.infoGrid,
+.results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-top: 18px;
+}
+
+.panel {
+    background: rgba(15, 23, 42, 0.78);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+    border-radius: 26px;
+    padding: 22px;
+    min-height: 120px;
+}
+
+.panel h3 {
+    margin: 0 0 14px;
+    color: #e0f2fe;
+}
+
+code {
+    display: block;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    color: #cbd5e1;
+    background: rgba(2, 6, 23, 0.55);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    padding: 14px;
+    border-radius: 16px;
+}
+
+.muted {
+    color: #64748b;
+}
+
+.fileGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.filePill {
+    padding: 10px 13px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.18);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    color: #dbeafe;
+    font-weight: 800;
+}
+
+.filePill.transcript {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: rgba(52, 211, 153, 0.28);
+    color: #d1fae5;
+}
+
+.toast {
+    position: fixed;
+    top: 22px;
+    right: 22px;
+    max-width: 520px;
+    z-index: 20;
+    padding: 16px 18px;
+    border-radius: 18px;
+    font-weight: 800;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
+    white-space: pre-wrap;
+}
+
+.toast.success {
+    background: rgba(22, 101, 52, 0.96);
+    color: #dcfce7;
+}
+
+.toast.error {
+    background: rgba(127, 29, 29, 0.96);
+    color: #fee2e2;
+}
+
+@media (max-width: 900px) {
+    .hero,
+    .infoGrid,
+    .results {
+        grid-template-columns: 1fr;
+        display: grid;
+    }
+
+    h1 {
+        font-size: 54px;
+    }
+}
